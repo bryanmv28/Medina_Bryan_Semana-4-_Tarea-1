@@ -1,0 +1,41 @@
+CREATE TABLE roles (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL UNIQUE,
+  descripcion TEXT
+);
+ 
+CREATE TABLE usuarios (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre_usuario VARCHAR(150) NOT NULL UNIQUE,
+  contrasena VARCHAR(255) NOT NULL,
+  id_rol BIGINT NOT NULL,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_rol FOREIGN KEY (id_rol) REFERENCES roles(id)
+);
+ 
+CREATE TABLE estudiantes (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE,
+  fecha_nacimiento DATE,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+ 
+CREATE TABLE cursos (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(150) NOT NULL,
+  descripcion TEXT,
+  fecha_inicio DATE,
+  fecha_fin DATE,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+ 
+CREATE TABLE inscripciones (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  id_estudiante BIGINT NOT NULL,
+  id_curso BIGINT NOT NULL,
+  fecha_inscripcion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_estudiante FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id) ON DELETE CASCADE,
+  CONSTRAINT fk_curso FOREIGN KEY (id_curso) REFERENCES cursos(id) ON DELETE CASCADE
+);
